@@ -275,6 +275,9 @@ def load_wikitext103(data_dir: str, context_len: int):
                     raise
             raise RuntimeError(f'Too many redirects while downloading {url}')
         if not extracted_root.exists():
+            partial_root = data_root / 'wikitext-103-raw'
+            if partial_root.exists() and (not (partial_root / 'wiki.train.raw').exists()):
+                raise FileExistsError(f'Incomplete dataset at {partial_root}. Choose a new data directory or complete the download.')
             if not archive_path.exists():
                 candidate_urls = ['https://s3.amazonaws.com/research.metamind.io/wikitext/wikitext-103-raw-v1.zip', 'https://huggingface.co/datasets/Salesforce/wikitext/resolve/main/wikitext-103-raw-v1.zip']
                 last_err = None
